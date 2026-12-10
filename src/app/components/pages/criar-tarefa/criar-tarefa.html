@@ -1,0 +1,85 @@
+<main class="min-h-[calc(100vh-4.5rem)] bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 px-4 py-10 text-slate-100 sm:px-6">
+  <section class="mx-auto w-full max-w-2xl rounded-2xl border border-white/10 bg-slate-900/75 p-7 shadow-2xl shadow-black/30 backdrop-blur-xl sm:p-10">
+    <header class="mb-8">
+      <p class="mb-2 text-sm font-semibold tracking-[0.2em] text-blue-300 uppercase">Tarefas</p>
+      <h1 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">Cadastrar tarefa</h1>
+      <p class="mt-2 text-sm text-slate-400">Registre os detalhes da tarefa para se organizar.</p>
+    </header>
+
+    @if(mensagemSucesso()) {
+      <div class="mb-5 rounded-lg bg-green-500/20 p-4 text-sm text-green-300" role="status">
+        <p>{{ mensagemSucesso() }}</p>
+      </div>
+    }
+
+    @if(mensagemErro()) {
+      <div class="mb-5 rounded-lg bg-red-500/20 p-4 text-sm text-red-300" role="alert">
+        <p>{{ mensagemErro() }}</p>
+      </div>
+    }
+
+    <form [formGroup]="formTarefa" (ngSubmit)="cadastrarTarefa()" class="grid gap-5 sm:grid-cols-2">
+      <div class="sm:col-span-2">
+        <label for="nome-tarefa" class="mb-2 block text-sm font-medium text-slate-200">Nome</label>
+        <input id="nome-tarefa" name="nome" formControlName="nome" type="text" placeholder="Ex.: Preparar apresentação" required class="w-full rounded-xl border border-slate-700 bg-slate-950/60 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-blue-400 focus:ring-4 focus:ring-blue-500/15" />
+        @if(formTarefa.get('nome')?.invalid && formTarefa.get('nome')?.touched) {
+          <p class="mt-1 text-sm text-red-500">Informe o nome da tarefa (de 3 a 150 caracteres).</p>
+        }
+      </div>
+
+      <div>
+        <label for="data-tarefa" class="mb-2 block text-sm font-medium text-slate-200">Data</label>
+        <input id="data-tarefa" name="data" formControlName="data" type="date" required class="w-full rounded-xl border border-slate-700 bg-slate-950/60 px-4 py-3 text-sm text-white outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-500/15" />
+        @if(formTarefa.get('data')?.invalid && formTarefa.get('data')?.touched) {
+          <p class="mt-1 text-sm text-red-500">Informe a data da tarefa.</p>
+        }
+      </div>
+
+      <div>
+        <label for="hora-tarefa" class="mb-2 block text-sm font-medium text-slate-200">Hora</label>
+        <input id="hora-tarefa" name="hora" formControlName="hora" type="time" required class="w-full rounded-xl border border-slate-700 bg-slate-950/60 px-4 py-3 text-sm text-white outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-500/15" />
+        @if(formTarefa.get('hora')?.invalid && formTarefa.get('hora')?.touched) {
+          <p class="mt-1 text-sm text-red-500">Informe uma hora válida.</p>
+        }
+      </div>
+
+      <div>
+        <label for="categoria-tarefa" class="mb-2 block text-sm font-medium text-slate-200">Categoria</label>
+        <select id="categoria-tarefa" name="categoria" formControlName="categoria" required class="w-full rounded-xl border border-slate-700 bg-slate-950/60 px-4 py-3 text-sm text-white outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-500/15">
+          <option value="" disabled>Selecione uma categoria</option>
+          @for(categoria of categorias; track categoria.valor) {
+            <option [value]="categoria.valor">{{ categoria.descricao }}</option>
+          }
+        </select>
+        @if(formTarefa.get('categoria')?.invalid && formTarefa.get('categoria')?.touched) {
+          <p class="mt-1 text-sm text-red-500">Selecione uma categoria.</p>
+        }
+      </div>
+
+      <div>
+        <label for="prioridade-tarefa" class="mb-2 block text-sm font-medium text-slate-200">Prioridade</label>
+        <select id="prioridade-tarefa" name="prioridade" formControlName="prioridade" required class="w-full rounded-xl border border-slate-700 bg-slate-950/60 px-4 py-3 text-sm text-white outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-500/15">
+          <option value="" disabled>Selecione a prioridade</option>
+          @for(prioridade of prioridades; track prioridade.valor) {
+            <option [value]="prioridade.valor">{{ prioridade.descricao }}</option>
+          }
+        </select>
+        @if(formTarefa.get('prioridade')?.invalid && formTarefa.get('prioridade')?.touched) {
+          <p class="mt-1 text-sm text-red-500">Selecione a prioridade.</p>
+        }
+      </div>
+
+      <fieldset class="sm:col-span-2">
+        <legend class="mb-2 block text-sm font-medium text-slate-200">Finalizado</legend>
+        <div class="flex gap-5">
+          <label class="inline-flex items-center gap-2 text-sm text-slate-300"><input type="radio" name="finalizado" formControlName="finalizado" [value]="true" class="accent-blue-500" /> Sim</label>
+          <label class="inline-flex items-center gap-2 text-sm text-slate-300"><input type="radio" name="finalizado" formControlName="finalizado" [value]="false" class="accent-blue-500" /> Não</label>
+        </div>
+      </fieldset>
+
+      <button type="submit" [disabled]="formTarefa.invalid || enviando()" class="sm:col-span-2 w-full rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-950/40 transition hover:bg-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-400/30 disabled:cursor-not-allowed disabled:opacity-50">
+        {{ enviando() ? 'Salvando...' : 'Salvar tarefa' }}
+      </button>
+    </form>
+  </section>
+</main>

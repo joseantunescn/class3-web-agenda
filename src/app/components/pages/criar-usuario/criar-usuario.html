@@ -1,0 +1,95 @@
+<main class="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 px-4 py-12 text-slate-100 sm:px-6">
+  <div aria-hidden="true" class="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-blue-500/20 blur-3xl"></div>
+  <div aria-hidden="true" class="pointer-events-none absolute -bottom-28 -right-20 h-80 w-80 rounded-full bg-cyan-500/10 blur-3xl"></div>
+
+  <section class="relative w-full max-w-md rounded-2xl border border-white/10 bg-slate-900/75 p-7 shadow-2xl shadow-black/30 backdrop-blur-xl sm:p-10" aria-labelledby="create-account-title">
+    <header class="mb-8 text-center">
+      <div class="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-500/15 text-blue-300 ring-1 ring-blue-400/25">
+        <svg aria-hidden="true" class="h-7 w-7" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM19 8v6M22 11h-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <p class="mb-2 text-sm font-semibold tracking-[0.2em] text-blue-300 uppercase">Web Agenda</p>
+      <h1 id="create-account-title" class="text-2xl font-bold tracking-tight text-white sm:text-3xl">Crie sua conta</h1>
+      <p class="mt-2 text-sm text-slate-400">Preencha seus dados para começar</p>
+    </header>
+
+    @if(mensagemErro()) {
+      <div class="mb-5 rounded-lg bg-red-500/20 p-4 text-sm text-red-300" role="alert">
+        <p>{{ mensagemErro() }}</p>
+      </div>
+    }
+
+    @if(mensagemSucesso()) {
+      <div class="mb-5 rounded-lg bg-emerald-500/20 p-4 text-sm text-emerald-300" role="status">
+        <p>{{ mensagemSucesso() }}</p>
+      </div>
+    }
+
+    <form [formGroup]="formCriar" (ngSubmit)="criarUsuario()" class="space-y-5">
+      <div>
+        <label for="nome" class="mb-2 block text-sm font-medium text-slate-200">Nome</label>
+        <input
+          id="nome"
+          name="nome"
+          formControlName="nome"
+          type="text"
+          autocomplete="name"
+          placeholder="Seu nome"
+          required
+          class="w-full rounded-xl border border-slate-700 bg-slate-950/60 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-blue-400 focus:ring-4 focus:ring-blue-500/15"
+        />
+        @if(formCriar.get('nome')?.invalid && formCriar.get('nome')?.touched) {
+          <p class="mt-1 text-sm text-red-500">Por favor, informe seu nome.</p>
+        }
+      </div>
+
+      <div>
+        <label for="email" class="mb-2 block text-sm font-medium text-slate-200">E-mail</label>
+        <input
+          id="email"
+          name="email"
+          formControlName="email"
+          type="email"
+          autocomplete="email"
+          placeholder="voce@exemplo.com"
+          required
+          class="w-full rounded-xl border border-slate-700 bg-slate-950/60 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-blue-400 focus:ring-4 focus:ring-blue-500/15"
+        />
+        @if(formCriar.get('email')?.invalid && formCriar.get('email')?.touched) {
+          <p class="mt-1 text-sm text-red-500">Por favor, insira um e-mail válido.</p>
+        }
+      </div>
+
+      <div>
+        <label for="senha" class="mb-2 block text-sm font-medium text-slate-200">Senha</label>
+        <input
+          id="senha"
+          name="senha"
+          formControlName="senha"
+          type="password"
+          autocomplete="new-password"
+          placeholder="Crie uma senha"
+          required
+          class="w-full rounded-xl border border-slate-700 bg-slate-950/60 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-blue-400 focus:ring-4 focus:ring-blue-500/15"
+        />
+        @if(formCriar.get('senha')?.invalid && formCriar.get('senha')?.touched) {
+          <p class="mt-1 text-sm text-red-500">A senha deve ter pelo menos 8 caracteres, incluindo uma letra maiúscula, uma letra minúscula, um número e um caractere especial.</p>
+        }
+      </div>
+
+      <button
+        type="submit"
+        [disabled]="formCriar.invalid || enviando()"
+        class="w-full rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-950/40 transition hover:bg-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-400/30 disabled:cursor-not-allowed disabled:opacity-60"
+      >
+        {{ enviando() ? 'Criando conta...' : 'Criar conta' }}
+      </button>
+    </form>
+
+    <p class="mt-7 text-center text-sm text-slate-400">
+      Já tem uma conta?
+      <a href="/autenticar-usuario" class="font-semibold text-blue-300 transition hover:text-blue-200 focus:outline-none focus:underline">Entrar</a>
+    </p>
+  </section>
+</main>

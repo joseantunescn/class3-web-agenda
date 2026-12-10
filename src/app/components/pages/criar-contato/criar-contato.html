@@ -1,0 +1,43 @@
+<main class="min-h-[calc(100vh-4.5rem)] bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 px-4 py-10 text-slate-100 sm:px-6">
+  <section class="mx-auto w-full max-w-2xl rounded-2xl border border-white/10 bg-slate-900/75 p-7 shadow-2xl shadow-black/30 backdrop-blur-xl sm:p-10">
+    <header class="mb-8">
+      <p class="mb-2 text-sm font-semibold tracking-[0.2em] text-blue-300 uppercase">Contatos</p>
+      <h1 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">Cadastrar contato</h1>
+      <p class="mt-2 text-sm text-slate-400">Informe os dados da pessoa que deseja adicionar.</p>
+    </header>
+
+    @if(mensagemSucesso()) {
+      <div class="mb-5 rounded-lg bg-green-500/20 p-4 text-sm text-green-300" role="status">
+        <p>{{ mensagemSucesso() }}</p>
+      </div>
+    }
+
+    @if(mensagemErro()) {
+      <div class="mb-5 rounded-lg bg-red-500/20 p-4 text-sm text-red-300" role="alert">
+        <p>{{ mensagemErro() }}</p>
+      </div>
+    }
+
+    <form [formGroup]="formContato" (ngSubmit)="cadastrarContato()" class="space-y-5">
+      <div>
+        <label for="nome-contato" class="mb-2 block text-sm font-medium text-slate-200">Nome</label>
+        <input id="nome-contato" name="nome" formControlName="nome" type="text" autocomplete="name" placeholder="Nome do contato" required class="w-full rounded-xl border border-slate-700 bg-slate-950/60 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-blue-400 focus:ring-4 focus:ring-blue-500/15" />
+        @if(formContato.get('nome')?.invalid && formContato.get('nome')?.touched) {
+          <p class="mt-1 text-sm text-red-500">Informe o nome do contato (de 3 a 100 caracteres).</p>
+        }
+      </div>
+
+      <div>
+        <label for="email-contato" class="mb-2 block text-sm font-medium text-slate-200">E-mail</label>
+        <input id="email-contato" name="email" formControlName="email" type="email" autocomplete="email" placeholder="contato@exemplo.com" required class="w-full rounded-xl border border-slate-700 bg-slate-950/60 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-blue-400 focus:ring-4 focus:ring-blue-500/15" />
+        @if(formContato.get('email')?.invalid && formContato.get('email')?.touched) {
+          <p class="mt-1 text-sm text-red-500">Por favor, insira um e-mail válido.</p>
+        }
+      </div>
+
+      <button type="submit" [disabled]="formContato.invalid || enviando()" class="w-full rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-950/40 transition hover:bg-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-400/30 disabled:cursor-not-allowed disabled:opacity-50">
+        {{ enviando() ? 'Salvando...' : 'Salvar contato' }}
+      </button>
+    </form>
+  </section>
+</main>
